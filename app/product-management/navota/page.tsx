@@ -278,7 +278,6 @@ export default function NavotaPage() {
             <p key={i} className="font-body text-base leading-relaxed text-ink/90 dark:text-bone/90">{p}</p>
           ))}
         </div>
-        <PullQuote>{d.whatILearned.pullQuote}</PullQuote>
       </section>
 
       <footer className="border-t border-rule dark:border-rule-dark pt-8 flex flex-wrap justify-between gap-6">
