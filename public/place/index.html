@@ -79,7 +79,8 @@ nav ul a{text-decoration:none;color:var(--soft)}nav ul a:hover{color:var(--ink)}
 .calc .out b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(60px,8vw,112px);line-height:.9}
 .calc .out p{color:var(--onDeepSoft);max-width:24em}
 .calc small{color:#e3c3ae;font-size:15px;line-height:1.5}
-.bars{display:grid;gap:14px;margin-top:6px}
+.bars{display:grid;gap:14px;margin:8px 0 6px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.who button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;background:none;color:var(--onDeepSoft);border:1px solid rgba(255,255,255,.25);cursor:pointer}.who button.on{background:#f0b38f;color:#1d1917;border-color:#f0b38f}
 .bars div{display:grid;gap:6px}
 .bars .lb{display:flex;justify-content:space-between;gap:12px;color:var(--onDeepSoft);font-size:15px}
 .bars .lb b{font-family:inherit;font-size:17px;font-weight:500;color:var(--onDeep);line-height:1.4}
@@ -204,15 +205,21 @@ footer a{text-decoration:none}
   <div class="leaks" id="leaks"></div>
   <div class="calc">
     <div>
-      <h3>Where your team's hours go</h3>
-      <label for="hrs">Team hours a week on ordering and vendor follow-up<span class="row"><input type="range" id="hrs" min="1" max="40" value="8"><output id="hrsO">8 h</output></span></label>
-      <label for="rate">Hourly pay for whoever does it<span class="row"><input type="range" id="rate" min="20" max="250" step="5" value="35"><output id="rateO">$35</output></span></label>
-      <div class="bars">
-        <div><span class="lb"><span>Each month</span><b id="cm">$1,213</b></span><span class="tr"><i id="bm" style="background:#f0b38f"></i></span></div>
-        <div><span class="lb"><span>Each year</span><b id="cy">$14,560</b></span><span class="tr"><i id="by" style="background:#f3d9a8;width:100%"></i></span></div>
-      </div>
+      <h3>What procurement costs you now</h3>
+      <label for="proj">Active projects<span class="row"><input type="range" id="proj" min="1" max="8" value="3"><output id="projO">3</output></span></label>
+      <label for="hrs">Hours a week of ordering and vendor follow-up, per project<span class="row"><input type="range" id="hrs" min="1" max="20" value="8"><output id="hrsO">8 h</output></span></label>
+      <span class="who" role="group" aria-label="Who does it now"><button type="button" class="on" data-r="40">A procurement hire</button><button type="button" data-r="150">Your designers</button></span>
+      <label for="rate">Their hourly cost<span class="row"><input type="range" id="rate" min="20" max="300" step="5" value="40"><output id="rateO">$40</output></span></label>
     </div>
-    <div class="out"><span style="color:var(--onDeepSoft)">Each month that's about</span><b id="mo">35 hours</b><p>of design time going to procurement admin. That's the work I take on, so those hours go back to design and to your clients.</p><small>Starting figures are typical for a boutique studio: about 8 hours a week at $35 an hour, the going rate for interior design procurement help. Move the sliders to your numbers. The time you get back grows with the size of your projects and the number of orders.</small></div>
+    <div class="out">
+      <span style="color:var(--onDeepSoft)">Each month you'd save about</span><b id="save">$1,660</b>
+      <div class="bars">
+        <div><span class="lb"><span>Doing it in-house, <span id="mh">104</span> hours a month</span><b id="cin">$4,160</b></span><span class="tr"><i id="bin" style="background:#f3d9a8;width:100%"></i></span></div>
+        <div><span class="lb"><span id="pn">Place by PCP Studio plan</span><b id="cpl">$2,500</b></span><span class="tr"><i id="bpl" style="background:#f0b38f"></i></span></div>
+      </div>
+      <p>That's before the costs that don't show up on a timesheet: a reorder after a wrong confirmation, a second install day, rush freight, or an unhappy client.</p>
+      <small>Starting figures are an example: 3 projects at 8 hours a week each, at $40 an hour, about what studios pay procurement help. Designers' time is worth much more, often $100 to $500 an hour. Move the sliders to your numbers.</small>
+    </div>
   </div>
 </div></section>
 
@@ -239,7 +246,7 @@ footer a{text-decoration:none}
 <section class="band" id="pricing" style="background:var(--roseBg)"><div class="wrap">
   <span class="kick">Pricing</span>
   <h2>Simple monthly <i>pricing</i></h2>
-  <p style="color:var(--soft);max-width:36em;margin:-24px 0 48px">One flat price a month, by how many active projects you have. A part-time procurement hire costs about $35 an hour plus payroll, hiring and training. This covers the same work without any of that.</p>
+  <p style="color:var(--soft);max-width:36em;margin:-24px 0 48px">One flat price a month, by how many active projects you have. A procurement hire costs about $40 an hour for every hour of every project, plus payroll, hiring and training. This covers the same work without any of that.</p>
   <div class="plans" id="plans"></div>
   <div class="perks">
     <div><b>First month on me if it doesn't help</b><p>If the first month doesn't save your team time, you don't pay for it.</p></div>
@@ -312,10 +319,16 @@ const leaks=[
 const lc=['var(--wine)','var(--wine)','var(--wine)'];
 $('leaks').innerHTML=leaks.map(([c,p,f],i)=>`<div class="leak" style="--c:${lc[i]}"><h3>${c}</h3><p>${p}</p><p class="fix"><b>The fix:</b> ${f}</p></div>`).join('');
 
-const hrs=$('hrs');
-const rate=$('rate'),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
-const calc=()=>{const h=+hrs.value,r=+rate.value,mh=h*52/12;$('hrsO').textContent=h+' h';$('rateO').textContent='$'+r;$('mo').textContent=Math.round(mh)+' hours';$('cm').textContent=usd(mh*r);$('cy').textContent=usd(h*52*r);$('bm').style.width=(100/12)+'%'};
-hrs.addEventListener('input',calc);rate.addEventListener('input',calc);calc();
+const hrs=$('hrs'),rate=$('rate'),proj=$('proj'),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const plan=n=>n<=1?['One project plan',950]:n<=3?['Studio plan',2500]:['Full desk plan',3200];
+const calc=()=>{const p=+proj.value,h=+hrs.value,r=+rate.value,mh=p*h*52/12,cin=mh*r,[pn,pp]=plan(p),sv=cin-pp,mx=Math.max(cin,pp);
+ $('projO').textContent=p;$('hrsO').textContent=h+' h';$('rateO').textContent='$'+r;$('mh').textContent=Math.round(mh);
+ $('cin').textContent=usd(cin);$('pn').textContent='Place by PCP '+pn+(p>3?', from':'');$('cpl').textContent=usd(pp);
+ $('bin').style.width=(cin/mx*100)+'%';$('bpl').style.width=(pp/mx*100)+'%';
+ $('save').textContent=sv>0?usd(sv):'About even';
+ document.querySelectorAll('.who button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))};
+document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{rate.value=b.dataset.r;calc()}));
+[hrs,rate,proj].forEach(e=>e.addEventListener('input',calc));calc();
 
 const svc=[
  ["Quote collection","Requesting quotes from your vendors and laying them side by side: price, lead time, terms and finishes."],
@@ -341,8 +354,8 @@ addEventListener('hashchange',route);
 const plans=[
  ["Free check","$0","","One live project, once","Start here",["Up to 15 open orders reviewed","Spec mismatches and missing confirmations flagged","Late ship dates and quiet vendors flagged","Your notes within 48 hours"],"link"],
  ["One project","$950","/ month","For a studio with one active install","",["Quote collection","Confirmation checks against spec","Lead-time monitoring","Vendor follow-ups","Shared tracker your team can check any time"],"btn"],
- ["Studio","$1,850","/ month","Up to 3 active projects","Most popular",["Everything in One project","Across up to 3 projects at once","Damage claim documentation","One tracker for all your projects"],"btn"],
- ["Full desk","From $3,200","/ month","4 or more active projects","",["Everything in Studio","Sized to your project load","Priced after a short call"],"link"]
+ ["Studio","$2,500","/ month","Up to 3 active projects","Most popular",["Everything in One project","Across up to 3 projects at once","Damage claim documentation","One tracker for all your projects"],"btn"],
+ ["Full desk","$3,200","/ month","4 or more active projects","",["Everything in Studio","Every active project covered","One flat monthly price"],"link"]
 ];
 $('plans').innerHTML=plans.map(([n,p,u,w,t,f,k],i)=>`<div class="plan${i==2?' hot':''}">${t&&i==2?`<span class="tag">${t}</span>`:''}<h3>${n}</h3><span class="pr">${p}<small>${u}</small></span><span class="who">${w}</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="${k}" href="#contact">${i==0?'Book a free check':i==3?'Let\'s talk':'Get started'}</a></div>`).join('');
 const projects=[
