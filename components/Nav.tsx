@@ -6,7 +6,9 @@ import { profile } from "@/content/profile";
 
 const items = [
   { label: "Product Management", href: "/product-management" },
-  { label: "House of Belonging", href: "/house-of-belonging" }
+  { label: "House of Belonging", href: "/house-of-belonging" },
+  // Static page in public/place, so it uses a plain link instead of client routing
+  { label: "Place by PCP", href: "/place", plain: true }
 ];
 
 export function Nav() {
@@ -41,8 +43,9 @@ export function Nav() {
         <div className="flex items-center gap-6 md:gap-8">
           {items.map((item) => {
             const active = pathname?.startsWith(item.href);
+            const Tag = item.plain ? "a" : Link;
             return (
-              <Link
+              <Tag
                 key={item.href}
                 href={item.href}
                 data-active={active}
@@ -50,7 +53,7 @@ export function Nav() {
                 className="hidden sm:inline font-mono text-[11px] uppercase tracking-widest safelight-underline"
               >
                 {item.label}
-              </Link>
+              </Tag>
             );
           })}
           <a
@@ -69,15 +72,18 @@ export function Nav() {
               Menu
             </summary>
             <div className="absolute right-0 mt-2 w-56 bg-paper dark:bg-night border border-rule dark:border-rule-dark p-2 flex flex-col">
-              {items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="px-3 py-2 font-mono text-xs uppercase tracking-widest hover:bg-rule/30 dark:hover:bg-rule-dark/30"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {items.map((item) => {
+                const Tag = item.plain ? "a" : Link;
+                return (
+                  <Tag
+                    key={item.href}
+                    href={item.href}
+                    className="px-3 py-2 font-mono text-xs uppercase tracking-widest hover:bg-rule/30 dark:hover:bg-rule-dark/30"
+                  >
+                    {item.label}
+                  </Tag>
+                );
+              })}
             </div>
           </details>
         </div>
