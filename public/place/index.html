@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place by PCP</title>
+<meta name="description" content="Procurement support for interior design studios: quotes, confirmation checks, lead times and vendor follow-up. Start with a free procurement check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--stone:#efebe5;--ink:#1d1917;
+--soft:#5c544d;--rule:#ddd6cd;--wine:#b5532c;
+--blush:#f8dcc8;--sky:#e4eef3;--blue:#4f7d9c;--rose:#a24f6c;--roseBg:#f6e4e8;--ochre:#b9813a;
+--deep:#150d0a;--onDeep:#fbf1ea;--onDeepSoft:#ecc9b2}
+:root[data-theme]{color-scheme:light}:root.dark,:root[data-theme].dark{color-scheme:dark;--bg:#161312;--stone:#211d1b;--ink:#efe9e2;--soft:#b8afa6;--rule:#3a3431;--wine:#f0b38f;--blush:#2c1f17;--sky:#18222a;--blue:#9cc3dc;--rose:#e5a7bb;--roseBg:#2a1b20;--ochre:#e0b26e;--deep:#2a1a12}
+.mode{font:inherit;font-size:14px;color:var(--soft);background:none;border:1px solid var(--rule);min-height:36px;padding:0 14px;cursor:pointer;white-space:nowrap}.mode:hover{color:var(--ink);border-color:var(--ink)}
+nav .right{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Jost",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:clamp(28px,4vw,52px)}
+h2 i,h1 i{font-style:italic;font-weight:400}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font-size:14px;font-weight:400;color:var(--k,var(--wine));margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:400;font-size:16px;transition:background .25s}
+.btn:hover{background:var(--wine)}
+.link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--wine);padding-bottom:3px;font-weight:400}
+.link:hover{color:var(--wine)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+nav{position:fixed;inset:0 0 auto;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.mark{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:500;text-decoration:none;white-space:nowrap}
+.mark i{color:var(--wine);font-weight:400}
+nav ul{display:flex;gap:clamp(18px,2.6vw,36px);list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--soft)}nav ul a:hover{color:var(--ink)}
+@media(max-width:700px){nav ul li:not(:last-child){display:none}}
+
+.hero{padding:clamp(96px,12vw,132px) max(5vw,16px) clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px);line-height:.98}
+.hero h1 i{color:var(--wine)}
+.hero p{margin-top:26px;max-width:28em;color:var(--soft)}
+.hero .acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px}
+.hero figure{position:relative}
+.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hero figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure img{aspect-ratio:4/3}}
+
+.state{background:var(--blush)}
+.state .wrap{max-width:980px;text-align:center}
+.state p.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,4.4vw,56px);line-height:1.12}
+.state p.big i{color:var(--wine)}
+.state .meta{margin-top:26px;color:var(--soft);font-size:15px}
+
+#value{background:#120b08;color:#fbf1ea;--ink:#fbf1ea;--soft:#e0c6b5;--rule:rgba(255,255,255,.16);--wine:#f0b38f;--rose:#e5a7bb;--blue:#9cc3dc}
+#value .calc{background:#2a1810}
+.leaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.leak{border-top:3px solid var(--c);padding-top:22px;display:grid;gap:14px;align-content:start}
+.leak h3{font-size:clamp(26px,2.4vw,32px)}
+.leak p{color:var(--soft)}
+.leak .fix{padding-top:14px;border-top:1px solid var(--rule)}
+.leak .fix b{color:var(--c);font-weight:500}
+@media(max-width:820px){.leaks{grid-template-columns:1fr}}
+
+.calc{margin-top:clamp(48px,6vw,80px);background:var(--deep);color:var(--onDeep);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding:clamp(28px,5vw,64px)}
+.calc h3{font-size:clamp(30px,3vw,42px)}
+.calc label{display:grid;gap:10px;color:var(--onDeepSoft);margin-top:24px}
+.calc .row{display:flex;align-items:center;gap:16px}
+.calc input[type=range]{flex:1;accent-color:#f0b38f;height:44px}
+.calc output{min-width:4em;text-align:right;color:var(--onDeep);font-weight:400}
+.calc .out{display:grid;gap:10px;align-content:end}
+.calc .out b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(60px,8vw,112px);line-height:.9}
+.calc .out p{color:var(--onDeepSoft);max-width:24em}
+.calc small{color:#e3c3ae;font-size:15px;line-height:1.5}
+.bars{display:grid;gap:14px;margin:8px 0 6px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.who button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;background:none;color:var(--onDeepSoft);border:1px solid rgba(255,255,255,.25);cursor:pointer}.who button.on{background:#f0b38f;color:#1d1917;border-color:#f0b38f}
+.bars div{display:grid;gap:6px}
+.bars .lb{display:flex;justify-content:space-between;gap:12px;color:var(--onDeepSoft);font-size:15px}
+.bars .lb b{font-family:inherit;font-size:17px;font-weight:500;color:var(--onDeep);line-height:1.4}
+.bars .tr{height:14px;background:rgba(255,255,255,.1)}
+.bars .tr i{display:block;height:100%;transition:width .3s}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+
+.svc{background:var(--stone)}
+.svc .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+.svc .intro p{color:var(--soft);margin-bottom:28px;max-width:24em}
+.svc ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 36px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.svc li h3{font-size:clamp(24px,2.2vw,30px)}
+.svc li p{color:var(--soft)}
+.svc .scope{padding-top:24px;color:var(--soft);font-size:15px}
+@media(max-width:860px){.svc .wrap,.svc li{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.step{display:grid;gap:14px;align-content:start}
+.step .n{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:var(--wine)}
+.step h3{font-size:clamp(26px,2.4vw,32px)}
+.step p{color:var(--soft)}
+.step .bar{height:2px;background:var(--rule);position:relative}
+.step .bar::after{content:"";position:absolute;inset:0 auto 0 0;background:var(--c)}
+.step .n{color:var(--c)}
+.step:nth-child(1) .bar::after{width:33%}.step:nth-child(2) .bar::after{width:66%}.step:nth-child(3) .bar::after{width:100%}
+@media(max-width:820px){.steps{grid-template-columns:1fr;gap:40px}}
+
+.sample{background:var(--sky)}
+.sample .body{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px)}
+.sample .facts{display:grid;gap:22px;align-content:start}
+.sample .facts p{color:var(--soft)}
+.sample .note{font-size:14px;color:var(--soft)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
+.figs div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.figs div:nth-child(even){padding-left:18px}
+.figs b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(52px,5vw,72px);line-height:1}
+.figs b.w{color:var(--wine)}.figs b.b{color:var(--wine)}
+.figs span{color:var(--soft);font-size:15px}
+.shots{display:grid;gap:18px}
+.shots img{width:100%;border:1px solid var(--rule);background:#fff}
+.shots figcaption{padding-top:8px;color:var(--soft);font-size:14px}
+@media(max-width:860px){.sample .body{grid-template-columns:1fr}}
+
+.proj{margin-bottom:clamp(56px,7vw,100px)}
+.proj:last-child{margin-bottom:0}
+.proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:18px}
+.proj .top h3{font-size:clamp(28px,2.8vw,38px)}
+.proj .top span{color:var(--soft);font-size:15px}
+.col{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(120px,13vw,190px);gap:12px}
+.col figure{position:relative;overflow:hidden;grid-column:span 4;grid-row:span 2}
+.col figure:first-child{grid-column:span 8;grid-row:span 4}
+.col figure.wide{grid-column:span 12;grid-row:span 3}
+.col img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.col figure:hover img{transform:scale(1.03)}
+.col figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#1d1917;padding:3px 10px;font-size:14px}
+@media(max-width:700px){.col{grid-template-columns:1fr 1fr;grid-auto-rows:42vw}.col figure,.col figure:first-child,.col figure.wide{grid-column:span 1;grid-row:span 1}.col figure:first-child,.col figure:last-child{grid-column:span 2}}
+
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{border:1px solid var(--rule);background:var(--bg);padding:28px 24px;display:grid;gap:14px;align-content:start;position:relative}
+.plan h3{font-size:28px}
+.plan .pr{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(44px,4vw,58px);line-height:1}
+.plan .pr small{font-family:"Jost",sans-serif;font-weight:400;font-size:15px;color:var(--soft);margin-left:4px}
+.plan .who{color:var(--soft);font-size:15px}
+.plan ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--rule);display:grid;gap:8px;font-size:15px}
+.plan li::before{content:"✓";color:var(--c,var(--wine));margin-right:10px}
+.plan .btn,.plan .link{justify-self:start;margin-top:6px}
+.plan.hot{background:var(--deep);color:var(--onDeep);border-color:var(--deep)}
+.plan.hot .who,.plan.hot .pr small{color:var(--onDeepSoft)}
+.plan.hot ul{border-color:rgba(255,255,255,.2)}
+.plan.hot li::before{color:#f0b38f}
+.plan.hot .btn{background:var(--onDeep);color:var(--deep)}
+.tag{position:absolute;top:-13px;left:24px;background:#f0b38f;color:#1d1917;font-size:13px;font-weight:500;padding:3px 10px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(36px,5vw,56px);padding-top:28px;border-top:1px solid var(--ink)}
+.perks b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:24px;margin-bottom:6px}
+.perks p{color:var(--soft);font-size:16px}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:600px){.plans,.perks{grid-template-columns:1fr}}
+.about{background:var(--deep);color:var(--onDeep)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about figcaption{padding-top:10px;color:var(--onDeepSoft);font-size:14px}
+.about .kick{color:var(--onDeepSoft)}
+.about h2{font-size:clamp(40px,5vw,64px);margin-bottom:28px}
+.about .txt{display:grid;gap:18px;max-width:34em;color:var(--onDeepSoft)}
+.about .txt p:first-child{font-size:clamp(20px,1.8vw,24px);line-height:1.45;color:var(--onDeep);font-weight:400}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}.about figure{order:2}}
+
+.contact .wrap{display:grid;justify-items:center;text-align:center;gap:24px;max-width:860px}
+.contact h2{font-size:clamp(52px,8vw,104px);margin:0}
+.contact h2 i{color:var(--wine)}
+.contact p{max-width:32em;color:var(--soft)}
+.contact .mail{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3.6vw,44px);text-decoration:none;border-bottom:1px solid var(--wine);line-height:1.2;overflow-wrap:anywhere}
+.contact .mail:hover{color:var(--wine)}
+footer{padding:0 max(5vw,16px) 30px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="mark" href="#top">Place <i>by</i> PCP</a>
+  <div class="right"><ul><li><a href="#value">Why</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul><button class="mode" id="mode" type="button">Light mode</button></div>
+</div></nav>
+
+<main id="home">
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="kick">Procurement for interior design studios</span>
+    <h1>Your designers should be designing. <i>I'll chase the vendors.</i></h1>
+    <p>I take the procurement admin off your team: quotes, confirmation checks, lead times and vendor follow-up. Fewer hours chasing vendors, fewer costly mistakes, fewer surprises before install.</p>
+    <div class="acts"><a class="btn" href="#contact">Book a free procurement check <span aria-hidden="true">→</span></a><a class="link" href="#sample">See a sample check</a></div>
+  </div>
+  <figure><img src="/place/img/santafe.jpg" alt="A calm bedroom in warm plaster with an amber glass lamp and a woven wall hanging"><figcaption>Bedroom, New Mexico</figcaption></figure>
+</div></header>
+
+<section class="band" id="value"><div class="wrap">
+  <span class="kick">Why it matters</span>
+  <h2>Where studios lose <i>time and money</i></h2>
+  <div class="leaks" id="leaks"></div>
+  <div class="calc">
+    <div>
+      <h3>What procurement costs you now</h3>
+      <label for="proj">Active projects<span class="row"><input type="range" id="proj" min="1" max="8" value="3"><output id="projO">3</output></span></label>
+      <label for="hrs">Hours a week of ordering and vendor follow-up, per project<span class="row"><input type="range" id="hrs" min="1" max="20" value="8"><output id="hrsO">8 h</output></span></label>
+      <span class="who" role="group" aria-label="Who does it now"><button type="button" class="on" data-r="40">A procurement hire</button><button type="button" data-r="150">Your designers</button></span>
+      <label for="rate">Their hourly cost<span class="row"><input type="range" id="rate" min="20" max="300" step="5" value="40"><output id="rateO">$40</output></span></label>
+    </div>
+    <div class="out">
+      <span style="color:var(--onDeepSoft)">Each month you'd save about</span><b id="save">$1,660</b>
+      <div class="bars">
+        <div><span class="lb"><span>Doing it in-house, <span id="mh">104</span> hours a month</span><b id="cin">$4,160</b></span><span class="tr"><i id="bin" style="background:#f3d9a8;width:100%"></i></span></div>
+        <div><span class="lb"><span id="pn">Place by PCP Studio plan</span><b id="cpl">$2,500</b></span><span class="tr"><i id="bpl" style="background:#f0b38f"></i></span></div>
+      </div>
+      <p>That's before the costs that don't show up on a timesheet: a reorder after a wrong confirmation, a second install day, rush freight, or an unhappy client.</p>
+      <small>Starting figures are an example: 3 projects at 8 hours a week each, at $40 an hour, about what studios pay procurement help. Designers' time is worth much more, often $100 to $500 an hour. Move the sliders to your numbers.</small>
+    </div>
+  </div>
+</div></section>
+
+<section class="band svc" id="services"><div class="wrap">
+  <div class="intro">
+    <span class="kick">Services</span>
+    <h2>What I <i>take on</i></h2>
+    <p>You approve the selections. I keep them moving.</p>
+    <p>I use my own tracking tools to check every order daily, and I review everything myself.</p>
+    <a class="btn" href="#contact">Start with one project <span aria-hidden="true">→</span></a>
+  </div>
+  <div>
+    <ul id="svc"></ul>
+    <p class="scope">For now, your studio places orders and pays deposits. Receiving and inspection stay with your receiving partner. If something arrives damaged, I put together the documentation for the claim.</p>
+  </div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <span class="kick">Process</span>
+  <h2>How it <i>works</i></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="pricing" style="background:var(--roseBg)"><div class="wrap">
+  <span class="kick">Pricing</span>
+  <h2>Simple monthly <i>pricing</i></h2>
+  <p style="color:var(--soft);max-width:36em;margin:-24px 0 48px">One flat price a month, by how many active projects you have. A procurement hire costs about $40 an hour for every hour of every project, plus payroll, hiring and training. This covers the same work without any of that.</p>
+  <div class="plans" id="plans"></div>
+  <div class="perks">
+    <div><b>First month on me if it doesn't help</b><p>If the first month doesn't save your team time, you don't pay for it.</p></div>
+    <div><b>Month to month</b><p>No contract. Stop any time with 30 days' notice.</p></div>
+    <div><b>Founding studio rate</b><p>The first 5 studios keep these prices for 12 months.</p></div>
+  </div>
+</div></section>
+
+<section class="band sample" id="sample"><div class="wrap">
+  <span class="kick">Sample</span>
+  <h2>A sample <i>check</i></h2>
+  <div class="body">
+    <div class="facts">
+      <h3 style="font-size:clamp(28px,2.6vw,36px)">Hillside residence</h3>
+      <p>What the check returns: up to 15 open orders lined up against their confirmations, ship dates and the install date, with the problems marked. You get it as a private project page your team can open and respond to.</p>
+      <div class="figs" id="figs"></div>
+      <span class="note">Fictional project, invented vendors.</span>
+    </div>
+    <div class="shots">
+      <figure><img src="/place/img/portal-overview.jpg" alt="Project portal overview: counts of flagged orders and a timeline of ship dates against the install date"><figcaption>Your project portal: every order on one timeline, with the problems counted</figcaption></figure>
+      <figure><img src="/place/img/portal-risks.jpg" alt="Risk summary ranked by cost and schedule impact, each with a next step and a place for the studio to respond"><figcaption>What's at risk, ranked by cost, with a next step for each</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="band about" id="about"><div class="wrap">
+  <figure><img src="/place/img/priya.jpg" alt="Priya Parikh standing against a warm pink wall"><figcaption>Priya Parikh, founder of Place by PCP</figcaption></figure>
+  <div>
+    <span class="kick">About Priya</span>
+    <h2>Why I started <i>Place by PCP</i></h2>
+    <div class="txt">
+      <p>I'm currently the owner's representative on a new residence in Indiana, where I coordinate the architects, engineers and builders.</p>
+      <p>That build is where Place by PCP started. I've been running its procurement quickly and carefully, and it has already saved the family's team thousands of dollars. It's also work I love, so I want to do it for more studios.</p>
+      <p>I also design homes. <a class="link" href="#portfolio" style="color:var(--onDeep);border-color:var(--onDeepSoft)">See my design work</a>.</p>
+      <p>Before that I worked in product management and business development at technology companies, where most of the job was keeping many moving parts on schedule.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <span class="kick" style="margin:0">Start with one project</span>
+  <h2>Let's <i>talk.</i></h2>
+  <p>Send me a live project with up to 15 open orders. I'll go through it at no cost and send you a short list of what could slip and what I'd take on.</p>
+  <a class="mail" href="mailto:priyaparikh@gmail.com">priyaparikh@gmail.com</a>
+</div></section>
+</main>
+<section class="band" id="portfolio" hidden><div class="wrap">
+  <a class="link" href="#top" style="display:inline-block;margin-bottom:36px">← Back to Place by PCP</a>
+  <span class="kick">Design portfolio</span>
+  <h2>Homes I've <i>designed</i></h2>
+  <p style="color:var(--soft);max-width:34em;margin:-24px 0 48px">I design homes, and these are a few of the finished ones.</p>
+  <div id="projects"></div>
+</div></section>
+<footer><div class="wrap"><span>Place by PCP · <a href="#portfolio" class="link" style="font-weight:300">Design portfolio</a></span><a href="https://priyacparikh.com">priyacparikh.com</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const setMode=d=>{document.documentElement.classList.toggle('dark',d);$('mode').textContent=d?'Light mode':'Dark mode';try{localStorage.setItem('pcp-mode',d?'dark':'light')}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('pcp-mode')}catch(e){}
+setMode(saved!=='light');
+$('mode').addEventListener('click',()=>setMode(!document.documentElement.classList.contains('dark')));
+
+const leaks=[
+ ["Hours chasing vendors","Designers spend their week on follow-up emails, tracking numbers and \"any update?\" calls.","I chase every vendor and keep one tracker your team can check."],
+ ["Wrong confirmations","An acknowledgement with the wrong size or finish turns into a reorder, a restocking fee or a return.","I check every confirmation against the spec before it ships."],
+ ["Late ship dates","A piece that lands after install means a second install day, rush freight or an unhappy client.","I flag late dates early enough to pick an alternate."]
+];
+const lc=['var(--wine)','var(--wine)','var(--wine)'];
+$('leaks').innerHTML=leaks.map(([c,p,f],i)=>`<div class="leak" style="--c:${lc[i]}"><h3>${c}</h3><p>${p}</p><p class="fix"><b>The fix:</b> ${f}</p></div>`).join('');
+
+const hrs=$('hrs'),rate=$('rate'),proj=$('proj'),usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const plan=n=>n<=1?['One project plan',950]:n<=3?['Studio plan',2500]:['Full desk plan',3200];
+const calc=()=>{const p=+proj.value,h=+hrs.value,r=+rate.value,mh=p*h*52/12,cin=mh*r,[pn,pp]=plan(p),sv=cin-pp,mx=Math.max(cin,pp);
+ $('projO').textContent=p;$('hrsO').textContent=h+' h';$('rateO').textContent='$'+r;$('mh').textContent=Math.round(mh);
+ $('cin').textContent=usd(cin);$('pn').textContent='Place by PCP '+pn+(p>3?', from':'');$('cpl').textContent=usd(pp);
+ $('bin').style.width=(cin/mx*100)+'%';$('bpl').style.width=(pp/mx*100)+'%';
+ $('save').textContent=sv>0?usd(sv):'About even';
+ document.querySelectorAll('.who button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))};
+document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>{rate.value=b.dataset.r;calc()}));
+[hrs,rate,proj].forEach(e=>e.addEventListener('input',calc));calc();
+
+const svc=[
+ ["Quote collection","Requesting quotes from your vendors and laying them side by side: price, lead time, terms and finishes."],
+ ["Confirmation checks","Checking every vendor acknowledgement against the spec, so a wrong size or finish gets caught before it ships."],
+ ["Lead-time monitoring","Following each item from order to ship date, and flagging a delay early enough to choose an alternate."],
+ ["Vendor follow-ups","Chasing confirmations, ship dates and tracking numbers, so your designers stay out of the inbox."],
+ ["Shared tracker","A live sheet for every project that your team can check at any time."]
+];
+$('svc').innerHTML=svc.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+const steps=[
+ ["First","A free procurement check","Share one live project, up to 15 open orders. I go through what's been ordered, what's confirmed and where the dates are tight."],
+ ["Then","A short list of notes","You get my notes on what could slip, what doesn't match the spec, and what I would take over."],
+ ["After","Your monthly desk","If it's a fit, I run quotes, confirmation checks and vendor follow-up for your projects on a monthly retainer."]
+];
+$('steps').innerHTML=steps.map(([k,t,d],i)=>`<div class="step" style="--c:${lc[i]}"><span class="bar"></span><span class="n">${k}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const figs=[["12","open orders",""],["2","specs that don't match","w"],["2","ship dates after install","w"],["7","vendors silent 14+ days","b"]];
+$('figs').innerHTML=figs.map(([n,l,c])=>`<div><b class="${c}">${n}</b><span>${l}</span></div>`).join('');
+
+const route=()=>{const pf=location.hash==='#portfolio';$('home').hidden=pf;$('portfolio').hidden=!pf;if(pf)scrollTo(0,0)};
+addEventListener('hashchange',route);
+const plans=[
+ ["Free check","$0","","One live project, once","Start here",["Up to 15 open orders reviewed","Spec mismatches and missing confirmations flagged","Late ship dates and quiet vendors flagged","Your notes within 48 hours"],"link"],
+ ["One project","$950","/ month","For a studio with one active install","",["Quote collection","Confirmation checks against spec","Lead-time monitoring","Vendor follow-ups","Shared tracker your team can check any time"],"btn"],
+ ["Studio","$2,500","/ month","Up to 3 active projects","Most popular",["Everything in One project","Across up to 3 projects at once","Damage claim documentation","One tracker for all your projects"],"btn"],
+ ["Full desk","$3,200","/ month","4 or more active projects","",["Everything in Studio","Every active project covered","One flat monthly price"],"link"]
+];
+$('plans').innerHTML=plans.map(([n,p,u,w,t,f,k],i)=>`<div class="plan${i==2?' hot':''}">${t&&i==2?`<span class="tag">${t}</span>`:''}<h3>${n}</h3><span class="pr">${p}<small>${u}</small></span><span class="who">${w}</span><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="${k}" href="#contact">${i==0?'Book a free check':i==3?'Let\'s talk':'Get started'}</a></div>`).join('');
+const projects=[
+ ["Los Angeles","One-bedroom",[["living","Living room"],["bedroom","Bedroom"],["dining","Dining"],["workstation","Study","wide"]],["#c0c1c1","#a3a19d","#e1e5e8","#827c74","#67574a","#322e2b"]],
+ ["Louisville, Kentucky","Residence",[["ky-stair","Entry"],["ky-study","Sitting room"],["ky-bed","Primary bedroom"],["ky-sun","Sunroom","wide"]],["#c1beba","#a39e95","#dfdfdd","#4c423b","#7a726a","#161211"]],
+ ["New Mexico","Homes",[["santafe","Bedroom"],["nm-sofa","Living room"],["nm-living","Library wall"]],["#e3dfd9","#c6c0b4","#85705f","#969088","#2a201e","#534945"]]
+];
+$('projects').innerHTML=projects.map(([place,kind,ph,pal])=>`<article class="proj">
+  <div class="top"><h3>${place}</h3><span>${kind}, completed</span></div>
+  <div class="col">${ph.map(([f,r,c])=>`<figure class="${c||''}"><img src="/place/img/${f}.jpg" alt="${r}, ${place}" loading="lazy"><figcaption>${r}</figcaption></figure>`).join('')}</div>
+</article>`).join('');
+route();
+}
+</script>
+</body>
+</html>
